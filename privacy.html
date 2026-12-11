@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidad — AFT-Ouroboros (Esteban Natanael Gonzalez)</title>
+  <meta name="description" content="Política de Privacidad de AFT-Ouroboros (Esteban Natanael Gonzalez, Monotributo, CUIT 20-46791556-9, Cerrillos, Salta, Argentina): WhatsApp Business Cloud API, Ley 25.326 / AAIP, cero entrenamiento cruzado de IA y seguridad TLS 1.3 Post-Cuántica.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aft-ouroboros.org/privacy.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%279%27%20fill%3D%27%230066cc%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%272.8%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Política de Privacidad — AFT-Ouroboros">
+  <meta property="og:description" content="Tratamiento de datos personales, Meta WhatsApp Cloud API, Ley 25.326 (AAIP) y cifrado TLS 1.3 Híbrido Post-Cuántico — Esteban Natanael Gonzalez.">
+  <meta property="og:url" content="https://aft-ouroboros.org/privacy.html">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('aft-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AFT-Ouroboros — Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M12 4a8 8 0 0 1 6.93 4"></path>
+            <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">AFT-Ouroboros</span>
+          <span class="brand-sub">Ingeniería de Automatización &amp; Datos</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación legal">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="privacy.html" aria-current="page">Privacidad</a>
+        <a class="nav-link" href="terms.html">Términos</a>
+        <a class="nav-link" href="data-deletion.html">Eliminación de datos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar modo de color" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="index.html#contacto">Solicitar diagnóstico</a>
+        <button id="nav-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil" hidden>
+    <ul class="mobile-nav-list">
+      <li><a class="mobile-nav-link" href="index.html">Inicio</a></li>
+      <li><a class="mobile-nav-link" href="privacy.html">Política de Privacidad</a></li>
+      <li><a class="mobile-nav-link" href="terms.html">Términos y Condiciones</a></li>
+      <li><a class="mobile-nav-link" href="data-deletion.html">Eliminación de Datos</a></li>
+    </ul>
+    <a class="btn btn-primary btn-block" href="index.html#contacto">Solicitar diagnóstico</a>
+  </nav>
+
+  <main id="contenido">
+    <section class="legal-hero">
+      <div class="container-prose">
+        <div class="breadcrumb">
+          <a href="index.html">aft-ouroboros.org</a>
+          <span aria-hidden="true">/</span>
+          <span>Política de Privacidad</span>
+        </div>
+        <h1>Política de Privacidad</h1>
+        <p class="hero-lead" style="margin-top: 0.9rem; margin-bottom: 0;">
+          Transparencia en la recopilación, aislamiento, seguridad criptográfica y derechos de supresión de datos personales bajo la <strong>Ley N.º 25.326 (República Argentina)</strong> y las políticas de <strong>Meta WhatsApp Business Cloud API</strong>.
+        </p>
+
+        <dl class="legal-meta-grid">
+          <div class="legal-meta-box">
+            <dt>Responsable del tratamiento</dt>
+            <dd>Esteban Natanael Gonzalez</dd>
+          </div>
+          <div class="legal-meta-box">
+            <dt>CUIT (ARCA / Monotributo)</dt>
+            <dd class="mono">20-46791556-9</dd>
+          </div>
+          <div class="legal-meta-box">
+            <dt>Última actualización</dt>
+            <dd>10 de diciembre de 2026</dd>
+          </div>
+          <div class="legal-meta-box">
+            <dt>Jurisdicción y ubicación</dt>
+            <dd>Cerrillos, Salta, Argentina</dd>
+          </div>
+          <div class="legal-meta-box">
+            <dt>Correo de privacidad</dt>
+            <dd><a href="mailto:esteban@aft-ouroboros.org">esteban@aft-ouroboros.org</a></dd>
+          </div>
+          <div class="legal-meta-box">
+            <dt>Supresión de datos (ARCO)</dt>
+            <dd><a href="data-deletion.html">Hasta 5 días hábiles</a></dd>
+          </div>
+        </dl>
+
+        <div class="legal-nav-pills">
+          <span class="pill pill-info">Política de Privacidad</span>
+          <a class="pill pill-neutral" href="terms.html">Términos y Condiciones</a>
+          <a class="pill pill-neutral" href="data-deletion.html">Eliminación de Datos</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="legal-body">
+      <div class="container-prose">
+        <section class="legal-section">
+          <h2>1. Identidad del Responsable del Tratamiento</h2>
+          <ul>
+            <li><strong>Titular:</strong> Esteban Natanael Gonzalez (Persona Humana &mdash; Régimen Simplificado para Pequeños Contribuyentes / Monotributo, República Argentina).</li>
+            <li><strong>CUIT:</strong> <code>20-46791556-9</code></li>
+            <li><strong>Nombre comercial:</strong> AFT-Ouroboros</li>
+            <li><strong>Jurisdicción y ubicación:</strong> Cerrillos, Provincia de Salta, República Argentina.</li>
+            <li><strong>Correo de contacto y privacidad:</strong> <a href="mailto:esteban@aft-ouroboros.org">esteban@aft-ouroboros.org</a></li>
+            <li><strong>Sitio web oficial:</strong> <code>https://aft-ouroboros.org</code></li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. Alcance y Roles (Sitio Web vs. Plataforma de Automatización B2B)</h2>
+          <ul>
+            <li>
+              <strong>Consultas desde el sitio web:</strong> Respecto de los datos enviados voluntariamente a través de <code>https://aft-ouroboros.org</code> o por correo electrónico a <code>esteban@aft-ouroboros.org</code>, <strong>Esteban Natanael Gonzalez</strong> actúa como <strong>Responsable del Tratamiento</strong>.
+            </li>
+            <li>
+              <strong>Integraciones B2B de WhatsApp Business Cloud API:</strong> Respecto de las conversaciones y datos operativos procesados mediante integraciones de <strong>WhatsApp Business Cloud API</strong> para empresas clientes (PyMEs e industrias), Esteban Natanael Gonzalez actúa como <strong>Proveedor Tecnológico / Encargado del Tratamiento</strong> por cuenta y orden de cada empresa cliente, quien mantiene el carácter de responsable principal frente a sus propios usuarios finales.
+            </li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. Datos que Recopilamos y Procesamos</h2>
+          <ul>
+            <li>
+              <strong>Desde el sitio web y contacto comercial:</strong> Nombre y apellido, empresa o rubro, correo electrónico, número de teléfono/WhatsApp (únicamente si el usuario lo proporciona con consentimiento expreso) y contenido de la consulta. Este sitio web estático no utiliza rastreadores publicitarios de terceros; únicamente almacena de forma local en su navegador (<code>localStorage</code>) su preferencia de modo claro u oscuro si decide cambiarla manualmente.
+            </li>
+            <li>
+              <strong>Desde integraciones de WhatsApp Business Cloud API (en nombre de clientes B2B):</strong> Número de teléfono de WhatsApp, nombre de perfil público, contenido de mensajes entrantes y salientes estrictamente necesarios para gestionar la consulta, reserva o compra, metadatos técnicos de entrega (marcas de tiempo, identificadores de mensaje y webhook) y estado de confirmación de pagos cuando corresponda.
+            </li>
+            <li>
+              <strong>Datos técnicos de seguridad:</strong> Registros mínimos de acceso y protección anti-abuso (dirección IP, encabezados HTTP técnicos) gestionados a nivel de infraestructura de red para mitigar ataques automatizados.
+            </li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. Finalidad del Tratamiento y Política Estricta de IA (Cero Entrenamiento Cruzado)</h2>
+          <ul>
+            <li>
+              Los datos se utilizan exclusivamente para: (a) responder consultas comerciales solicitadas; (b) ejecutar los flujos de automatización contratados por cada cliente (atención al cliente vertical, gestión de turnos o reservas, validación de pagos, notificaciones operativas y traspaso a operador humano); y (c) mantener la seguridad, integridad, trazabilidad y continuidad del servicio.
+            </li>
+            <li>
+              <strong>Aislamiento y No Entrenamiento de Modelos de IA:</strong> Los mensajes, archivos y datos procesados a través de WhatsApp Business Cloud API o flujos de automatización pertenecen estrictamente a cada empresa cliente, se procesan en entornos lógicamente aislados y <strong>nunca se comparten entre clientes ni se utilizan para entrenar, ajustar o mejorar modelos de inteligencia artificial de propósito general ni de terceros</strong>.
+            </li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. Proveedores de Infraestructura y Subprocesadores</h2>
+          <p>
+            Para prestar los servicios técnicos podemos operar con proveedores que cumplen estándares contractuales de seguridad y confidencialidad:
+          </p>
+          <ul>
+            <li><strong>Meta Platforms, Inc.</strong> (WhatsApp Business Cloud API), sujeto a los términos comerciales y políticas de privacidad de Meta.</li>
+            <li><strong>Infraestructura de red y alojamiento:</strong> Cloudflare (red de borde, protección anti-abuso y transporte cifrado) y servidores VPS/Linux contratados con cifrado TLS/HTTPS.</li>
+            <li><strong>Proveedores de APIs empresariales y pasarelas de pago:</strong> APIs de procesamiento de lenguaje configuradas bajo términos empresariales sin entrenamiento sobre datos del cliente, servicios de productividad (Google Calendar / Sheets) y pasarelas de pago (<strong>Mercado Pago</strong>, únicamente cuando el cliente contrate dicha integración).</li>
+            <li><strong>No comercialización:</strong> No vendemos, alquilamos ni cedemos bases de datos personales a terceros.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>6. Conservación y Seguridad de los Datos (TLS Post-Cuántico y Zero Trust)</h2>
+          <ul>
+            <li>
+              <strong>Plazo de conservación:</strong> Los datos se conservan únicamente durante el plazo necesario para cumplir la finalidad operativa contratada o las obligaciones legales y fiscales vigentes en la República Argentina.
+            </li>
+            <li>
+              <strong>Medidas técnicas y criptográficas de seguridad:</strong> Aplicamos medidas técnicas y organizativas de seguridad que incluyen cifrado en tránsito mediante <strong>HTTPS / TLS 1.3 con intercambio de claves híbrido post-cuántico (<code>X25519MLKEM768</code>, NIST FIPS 203)</strong> en el borde de Cloudflare para navegadores y clientes compatibles (mitigando riesgos de <em>Harvest Now, Decrypt Later</em>), control de acceso <em>Zero Trust</em> (Cloudflare Access), aislamiento de credenciales por cliente, verificación criptográfica de webhooks exigida por pasarelas y plataformas externas (<strong><code>HMAC-SHA256</code></strong> en Meta WhatsApp Cloud API y Mercado Pago), registros de integridad reforzados (<strong><code>SHA-512</code> / <code>SHA3-512</code></strong>) y principio de mínimo privilegio, con hoja de ruta de transición hacia firmas digitales post-cuánticas <strong>NIST FIPS 204 (<code>ML-DSA</code>)</strong> y <strong>FIPS 205 (<code>SLH-DSA</code>)</strong>.
+            </li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>7. Derechos de los Titulares y Normativa Argentina (Ley 25.326 &mdash; AAIP)</h2>
+          <p>
+            Conforme a la <strong>Ley N.º 25.326 de Protección de Datos Personales</strong> de la República Argentina, toda persona titular de datos personales tiene derecho a solicitar el <strong>Acceso, Rectificación, Actualización y Supresión (derechos ARCO)</strong> de sus datos de forma gratuita.
+          </p>
+          <p>
+            Para ejercer estos derechos o solicitar la eliminación definitiva de sus datos, puede escribir a <a href="mailto:esteban@aft-ouroboros.org">esteban@aft-ouroboros.org</a> o seguir el procedimiento paso a paso publicado en <a href="data-deletion.html"><code>https://aft-ouroboros.org/data-deletion.html</code></a>. Las solicitudes de supresión serán atendidas y confirmadas dentro de los <strong>5 (cinco) días hábiles</strong> conforme al Artículo 16 de la legislación vigente.
+          </p>
+
+          <div class="aaip-notice" role="note" aria-label="Aviso obligatorio de la Agencia de Acceso a la Información Pública">
+            <p>
+              <strong>Aviso obligatorio (Resolución AAIP):</strong> <em>La Agencia de Acceso a la Información Pública (AAIP), en su carácter de Órgano de Control de la Ley N.º 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</em>
+            </p>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">AFT-Ouroboros &mdash; Ingeniería de Automatización y Datos B2B</div>
+          <p class="footer-identity">
+            <strong>Titular legal:</strong> Esteban Natanael Gonzalez (Monotributo &mdash; Persona Humana, República Argentina)<br>
+            <strong>Ubicación:</strong> Cerrillos, Salta, Argentina &middot; <strong>Contacto:</strong> <a href="mailto:esteban@aft-ouroboros.org">esteban@aft-ouroboros.org</a>
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Legal y Cumplimiento</div>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Política de Privacidad</a></li>
+            <li><a href="terms.html">Términos y Condiciones</a></li>
+            <li><a href="data-deletion.html">Eliminación de Datos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Ecosistema</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Sitio Comercial B2B</a></li>
+            <li><a href="index.html#contacto">Diagnóstico Operativo</a></li>
+            <li><a href="https://research.aft-ouroboros.org" rel="noopener">I+D Abierto (No Comercial): research.aft-ouroboros.org</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Esteban Natanael Gonzalez. Todos los derechos reservados.</span>
+        <span>Cerrillos, Salta, República Argentina</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js" defer></script>
+</body>
+</html>
