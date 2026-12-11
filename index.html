@@ -1,510 +1,621 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-AR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project AFT_Ouroboros — Recurrent Symplectic AI & Edge Silicon Verification</title>
-  <meta name="description" content="Project AFT_Ouroboros: Non-dissipative recurrent sequence architectures, symplectic Clifford phase spaces, and cache-local verification on consumer edge silicon.">
-  <meta name="robots" content="index, follow, noarchive, max-snippet:150">
-  <meta name="googlebot" content="index, follow, noarchive">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-primary: #0a0d12;
-      --bg-secondary: #111620;
-      --bg-card: #161c28;
-      --border-color: #222b3d;
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.12);
-      --success: #10b981;
-      --font-mono: 'JetBrains Mono', monospace;
-      --font-sans: 'Inter', sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border-color);
-      background-color: rgba(10, 13, 18, 0.88);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 4.5rem;
-    }
-
-    .logo {
-      font-family: var(--font-mono);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-main);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.75rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .hero {
-      padding: 5rem 0 3.5rem;
-      border-bottom: 1px solid var(--border-color);
-      background: radial-gradient(circle at 50% 0%, var(--accent-glow) 0%, transparent 60%);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.75rem;
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 9999px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-    }
-
-    .badge-dot {
-      width: 6px;
-      height: 6px;
-      background-color: var(--success);
-      border-radius: 50%;
-    }
-
-    h1 {
-      font-size: 2.75rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.025em;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 780px;
-      margin-bottom: 2rem;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #0f172a;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--bg-card);
-      border-color: var(--accent);
-    }
-
-    section {
-      padding: 4.5rem 0;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .section-title {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.015em;
-    }
-
-    .section-desc {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 2.5rem;
-      max-width: 680px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 1.75rem;
-      transition: border-color 0.2s;
-    }
-
-    .card:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-    }
-
-    .card-icon {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      display: block;
-    }
-
-    .card h3 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    .metrics-table-wrapper {
-      overflow-x: auto;
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      margin-top: 1rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    th {
-      background-color: rgba(255, 255, 255, 0.02);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-    }
-
-    .status-badge {
-      display: inline-block;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      background-color: rgba(16, 185, 129, 0.15);
-      color: var(--success);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-    }
-
-    footer {
-      padding: 3rem 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      background-color: var(--bg-primary);
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFT-Ouroboros — Ingeniería de Automatización B2B, WhatsApp Cloud API y Datos | Salta, Argentina</title>
+  <meta name="description" content="Automatización operativa con n8n, asistentes verticales de WhatsApp Business Cloud API con verificación determinista e ingeniería de datos para PyMEs e industria en Salta y Argentina. Titular: Esteban Natanael Gonzalez.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aft-ouroboros.org/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%279%27%20fill%3D%27%230066cc%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%272.8%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="AFT-Ouroboros">
+  <meta property="og:title" content="AFT-Ouroboros — Ingeniería de Automatización B2B y Datos">
+  <meta property="og:description" content="Automatización operativa con n8n, asistentes verticales de WhatsApp Business Cloud API con verificación determinista y propiedad total de sus datos. Salta, Argentina.">
+  <meta property="og:url" content="https://aft-ouroboros.org/">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('aft-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (stored === 'light' || stored === 'dark') ? stored : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <header>
-    <div class="container">
-      <nav>
-        <a href="#" class="logo">AFT_<span>OUROBOROS</span></a>
-        <ul class="nav-links">
-          <li><a href="#about">Overview</a></li>
-          <li><a href="#telemetry">Physical Telemetry</a></li>
-          <li><a href="#repositories">Repositories</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="AFT-Ouroboros — Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M12 4a8 8 0 0 1 6.93 4"></path>
+            <circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">AFT-Ouroboros</span>
+          <span class="brand-sub">Ingeniería de Automatización &amp; Datos</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a class="nav-link" href="#servicios">Servicios</a>
+        <a class="nav-link" href="#metodologia">Metodología</a>
+        <a class="nav-link" href="#arquitectura">Arquitectura</a>
+        <a class="nav-link" href="#seguridad">Seguridad</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
       </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar modo de color" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#contacto">Solicitar diagnóstico</a>
+        <button id="nav-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="badge">
-          <span class="badge-dot"></span> Empirical Verification • Qualcomm Snapdragon 870
-        </div>
-        <h1>Continuous Symplectic Phase Spaces & Cache-Local AI Runtimes</h1>
-        <p>
-          Project AFT_Ouroboros investigates non-dissipative recurrent sequence processing, Clifford spinor representations, cellular cohomology memory crystallization, and deterministic execution strictly confined within L2 cache on edge silicon.
-        </p>
-        <div class="cta-buttons">
-          <a href="https://github.com/esteban-natanael-gonzalez-2006/aft-ouroboros-silicon-benchmarks" class="btn btn-primary" target="_blank" rel="noopener">
-            View Public Benchmarks
-          </a>
-          <a href="https://github.com/esteban-natanael-gonzalez-2006/AFT-Ouroboros-An-Open-Hardware-Linear-Sequence-Coprocessor-for-Resource-Constrained-RISC-V-SoCs" class="btn btn-secondary" target="_blank" rel="noopener">
-            Open Hardware RTL (RISC-V)
-          </a>
-        </div>
-      </div>
-    </section>
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil" hidden>
+    <ul class="mobile-nav-list">
+      <li><a class="mobile-nav-link" href="#servicios">Servicios</a></li>
+      <li><a class="mobile-nav-link" href="#metodologia">Metodología</a></li>
+      <li><a class="mobile-nav-link" href="#arquitectura">Arquitectura</a></li>
+      <li><a class="mobile-nav-link" href="#seguridad">Seguridad y PQC</a></li>
+      <li><a class="mobile-nav-link" href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="btn btn-primary btn-block" href="#contacto">Solicitar diagnóstico</a>
+  </nav>
 
-    <section id="about">
+  <main id="contenido">
+    <!-- Hero -->
+    <section id="inicio" class="hero">
       <div class="container">
-        <h2 class="section-title">Core Research Vectors</h2>
-        <p class="section-desc">
-          Eliminating quadratic attention bottlenecks and memory fragmentation through rigorous mathematical physics and deterministic low-level engineering.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-icon">[01] ALGEBRAIC PHYSICS</span>
-            <h3>Symplectic Phase Spaces</h3>
-            <p>
-              Unitary recurrent evolution on hyperspheres S^{D-1} and real projective spaces RP^{D-1}. Non-linear state transitions governed by exact Grassmann-Plücker syzygies and dyadic Zak butterfly reductions.
-            </p>
-          </div>
-          <div class="card">
-            <span class="card-icon">[02] DISSIPATION-FREE MEMORY</span>
-            <h3>Cellular Knot Crystallization</h3>
-            <p>
-              Hodge-theoretic orthogonal decoupling on simplicial complexes. Dynamic states crystallize into harmonic 1-cycles with zero KV-cache growth, yielding over 342× memory reduction across sequence horizons.
-            </p>
-          </div>
-          <div class="card">
-            <span class="card-icon">[03] EDGE SILICON VERIFICATION</span>
-            <h3>Cache-Confined Execution</h3>
-            <p>
-              Strict C99 and ARM64 NEON vectorized kernels designed for deterministic execution entirely within L1D/L2 cache (Snapdragon 870 / Kryo 585 Prime) without dynamic memory allocations or DRAM traffic.
-            </p>
+        <div class="hero-inner">
+          <div class="hero-eyebrow">Ingeniería de Automatización B2B &middot; Salta, Argentina</div>
+          <h1 class="hero-title">
+            Automatización operativa y asistentes verticales de WhatsApp con verificación determinista para PyMEs e industria.
+          </h1>
+          <p class="hero-lead">
+            Diseñamos e implementamos flujos con <strong>n8n</strong>, <strong>WhatsApp Business Cloud API</strong> e integraciones de datos que conectan las herramientas que su empresa ya utiliza &mdash;WhatsApp, Google Calendar, planillas Excel/Sheets, Mercado Pago y sistemas internos&mdash; bajo reglas estrictas de control, supervisión humana en tiempo real y propiedad total de sus datos.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Agendar diagnóstico operativo</a>
+            <a class="btn btn-secondary" href="#metodologia">Ver metodología verificable</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="telemetry">
-      <div class="container">
-        <h2 class="section-title">Physical Telemetry & Evidentiary Benchmarks</h2>
-        <p class="section-desc">
-          Empirical measurements captured via high-resolution monotonic clocks and CPU-bound affinity on consumer mobile hardware.
-        </p>
+        <div class="trust-strip" aria-label="Pilares técnicos de confianza">
+          <article class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Propiedad del cliente</h3>
+              <p>Cuentas API, datos y flujos a nombre de su empresa. Sin <em>vendor lock-in</em>.</p>
+            </div>
+          </article>
 
-        <div class="metrics-table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Evaluated Property</th>
-                <th>Target Platform</th>
-                <th>Measured Value</th>
-                <th>Epistemic Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Topological Knot Crystallization</td>
-                <td class="mono">Kryo 585 Prime @ 3.19 GHz</td>
-                <td class="mono">7.029 µs / knot</td>
-                <td><span class="status-badge">MEASURED</span></td>
-              </tr>
-              <tr>
-                <td>Recurrent Training Throughput (D=64)</td>
-                <td class="mono">Kryo 585 Prime (L2-Confined)</td>
-                <td class="mono">97,747 tokens/sec</td>
-                <td><span class="status-badge">MEASURED</span></td>
-              </tr>
-              <tr>
-                <td>Recurrent Training Throughput (D=128)</td>
-                <td class="mono">Kryo 585 Prime (L2-Confined)</td>
-                <td class="mono">48,285 tokens/sec</td>
-                <td><span class="status-badge">MEASURED</span></td>
-              </tr>
-              <tr>
-                <td>Context Length Scaling (L ∈ [64, 16384])</td>
-                <td class="mono">C99 ARM64 NEON Pipeline</td>
-                <td class="mono">α = 1.00226 (R² = 0.99999)</td>
-                <td><span class="status-badge">MEASURED</span></td>
-              </tr>
-              <tr>
-                <td>Zero-KV Memory Compression</td>
-                <td class="mono">Multi-scale Knot Storage vs KV</td>
-                <td class="mono">≥ 342× reduction</td>
-                <td><span class="status-badge">DERIVED</span></td>
-              </tr>
-              <tr>
-                <td>Zero-Copy Checkpoint Mapping Latency</td>
-                <td class="mono">Linux mmap / 64-byte aligned</td>
-                <td class="mono">21.41 µs (0 bytes heap)</td>
-                <td><span class="status-badge">MEASURED</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <article class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3>Control determinista</h3>
+              <p>Validación matemática de precios, cupos y pagos antes de confirmar operaciones.</p>
+            </div>
+          </article>
+
+          <article class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <h3>Despliegue supervisado</h3>
+              <p>Operación asistida con intervención humana inmediata en cada conversación.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="repositories">
+    <!-- Servicios -->
+    <section id="servicios" class="section section-alt">
       <div class="container">
-        <h2 class="section-title">Open Repositories & Artifacts</h2>
-        <p class="section-desc">
-          Reproducible codebases, hardware definitions, and empirical data published under open licenses.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-icon">GITHUB REPOSITORY</span>
-            <h3>aft-ouroboros-silicon-benchmarks</h3>
-            <p>
-              Reproducibility suite, anti-DCE benchmarking harnesses, assembly verification, and canonical evidence matrix on consumer silicon.
+        <div class="section-header">
+          <div class="section-kicker">Servicios B2B</div>
+          <h2 class="section-title">Soluciones diseñadas para operar sobre su negocio real</h2>
+          <p class="section-desc">
+            No vendemos chatbots genéricos de conversación abierta ni paquetes cerrados difíciles de auditar. Construimos automatizaciones verticales específicas para procesos concretos de atención, ventas, administración y control operativo.
+          </p>
+        </div>
+
+        <div class="bento-services">
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <span class="pill pill-info">Producción &middot; PyMEs</span>
+            </div>
+            <h3 class="card-title">Automatización y Asistentes Verticales de WhatsApp para PyMEs</h3>
+            <p class="card-subtitle">Pensado para salones de eventos, gastronomía, clínicas, comercios y servicios locales en Salta y Argentina.</p>
+            <ul class="feature-list">
+              <li><strong>Atención vertical acotada al negocio:</strong> Respuestas basadas estrictamente en el catálogo, tarifas vigentes, disponibilidad y reglas definidas por su empresa. Si un dato no existe en la fuente oficial, el sistema no improvisa: deriva a un operador humano.</li>
+              <li><strong>Reservas y turnos sin solapamientos:</strong> Integración con Google Calendar y Google Sheets con bloqueo atómico de disponibilidad para evitar dobles reservas en horarios pico.</li>
+              <li><strong>Validación de señas y pagos:</strong> Integración con <strong>Mercado Pago</strong> mediante webhooks verificados criptográficamente y registro trazable de comprobantes.</li>
+              <li><strong>Supervisión humana en tiempo real:</strong> Panel móvil de control para leer conversaciones, pausar la automatización por chat individual con un toque y registrar cobros manualmente cuando se requiera.</li>
+              <li><strong>Cumplimiento nativo de WhatsApp Business:</strong> Respeto estricto de la ventana de atención de 24 horas, plantillas aprobadas por Meta y traspaso fluido a equipo humano.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <span class="pill pill-info">Producción &middot; Industria</span>
+            </div>
+            <h3 class="card-title">Ingeniería de Datos, Automatización n8n e Industria (Salta)</h3>
+            <p class="card-subtitle">Pensado para logística, minería, petróleo y gas, distribuidoras y empresas de servicios.</p>
+            <ul class="feature-list">
+              <li><strong>Orquestación aislada con n8n:</strong> Despliegue en infraestructura dedicada (VPS Linux optimizado o entorno local/on-premise compatible con servidores Windows vía Docker/WSL2), minimizando costos recurrentes por ejecución.</li>
+              <li><strong>Compatibilidad total con entornos Windows:</strong> Reportes de cierre mensual y tableros exportables en formatos estándar (<code>CSV UTF-8-SIG</code> para Excel y conectores listos para Power BI), sin exigir cambios en las PC de oficina.</li>
+              <li><strong>Integración de procesos internos:</strong> Automatización de alertas operativas, consolidación de planillas dispersas, conciliación de remitos y comprobantes, y conexión vía API con CRM/ERP existentes.</li>
+              <li><strong>Seguridad y aislamiento por cliente:</strong> Separación estricta de credenciales, entornos dedicados y auditoría de seguridad previa a cada pase a producción.</li>
+            </ul>
+          </article>
+
+          <article class="card card-subtle bento-span-2">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <span class="pill pill-warning">Hoja de Ruta &middot; Bajo consulta técnica</span>
+            </div>
+            <h3 class="card-title">Servicios de IA Personalizada</h3>
+            <p class="card-subtitle">Línea de evolución para organizaciones que requieran arquitectura de IA determinista o cómputo eficiente a medida.</p>
+            <ul class="feature-list">
+              <li><strong>Harnesses de agentes deterministas:</strong> Diseño de flujos con control estricto de costos de tokens y compuertas verificables antes de ejecutar acciones operativas.</li>
+              <li><strong>Inferencia eficiente en hardware acotado (<em>edge computing</em>):</strong> Evaluación técnica de flujos de datos offline o híbridos para operaciones industriales con conectividad intermitente.</li>
+            </ul>
+            <p class="roadmap-note">
+              Nota de transparencia: esta línea se ofrece actualmente bajo evaluación técnica personalizada. Los desarrollos de investigación fundamental y abierta se documentan por separado en nuestro <a href="https://research.aft-ouroboros.org" rel="noopener">portal científico no comercial</a>.
             </p>
-            <br>
-            <a href="https://github.com/esteban-natanael-gonzalez-2006/aft-ouroboros-silicon-benchmarks" class="mono" style="color: var(--accent); text-decoration: none;">View repository &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metodología Verificable -->
+    <section id="metodologia" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Metodología Verificable</div>
+          <h2 class="section-title">Ingeniería auditable, sin promesas sin respaldo</h2>
+          <p class="section-desc">
+            Cada automatización sigue un ciclo de cuatro etapas con criterios objetivos de calidad y control de riesgo antes de operar de forma autónoma.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">Fase 1</span>
+            </div>
+            <h3>Diagnóstico y estructuración de fuentes</h3>
+            <p>
+              Relevamos sus procesos actuales en una entrevista operativa breve, ordenamos sus fuentes de verdad (listas de precios, agenda, reglas comerciales) y definimos exactamente qué puede automatizarse y qué debe escalar siempre a una persona.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">Fase 2</span>
+            </div>
+            <h3>Construcción con compuertas deterministas</h3>
+            <p>
+              Implementamos los flujos en <code>n8n</code> separando la comprensión de lenguaje de la lógica crítica. Los cálculos de precios, recargos, reservas y validaciones de pago se ejecutan en código determinista &mdash;nunca quedan librados a la improvisación de un modelo de lenguaje.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">Fase 3</span>
+              <span class="pill pill-verified">Gate 0-FP</span>
+            </div>
+            <h3>Auditoría supervisada en vivo</h3>
+            <p>
+              Todo despliegue comienza en modo supervisado (<em>Man-in-the-Middle</em>). La autonomía plena solo se habilita tras superar un umbral estadístico verificable en reglas críticas de negocio y sin caídas no controladas.
+            </p>
+            <div class="metric-highlight">1.000 interacciones &middot; 0 falsos positivos</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">Fase 4</span>
+            </div>
+            <h3>Traspaso, manual operativo y soporte</h3>
+            <p>
+              Entregamos documentación clara en lenguaje técnico directo, capacitación a su equipo y un esquema opcional de mantenimiento mensual (monitoreo, respaldos, reportes de métricas y ajustes sobre consultas no cubiertas).
+            </p>
+          </article>
+        </div>
+
+        <div class="callout-panel">
+          <div class="callout-panel-header">
+            <h3>Política de Transparencia y Propiedad de Datos</h3>
+            <span class="pill pill-verified">Compromiso contractual B2B</span>
           </div>
-          <div class="card">
-            <span class="card-icon">HARDWARE COPROCESSOR</span>
-            <h3>AFT-Ouroboros RISC-V SoC</h3>
-            <p>
-              Open hardware linear sequence coprocessor for resource-constrained RISC-V SoCs defined in SystemVerilog.
-            </p>
-            <br>
-            <a href="https://github.com/esteban-natanael-gonzalez-2006/AFT-Ouroboros-An-Open-Hardware-Linear-Sequence-Coprocessor-for-Resource-Constrained-RISC-V-SoCs" class="mono" style="color: var(--accent); text-decoration: none;">View repository &rarr;</a>
-          </div>
-          <div class="card">
-            <span class="card-icon">NUMERICAL FRAMEWORK</span>
-            <h3>ouroboros-ns-snn</h3>
-            <p>
-              Navier-Stokes analytical framework for spiking neural networks with logarithmic number systems (LNS) and Mitchell multiplierless arithmetic.
-            </p>
-            <br>
-            <a href="https://github.com/esteban-natanael-gonzalez-2006/ouroboros-ns-snn" class="mono" style="color: var(--accent); text-decoration: none;">View repository &rarr;</a>
+          <div class="callout-grid">
+            <div class="callout-item">
+              <h4>Sus cuentas, sus reglas</h4>
+              <p>Las cuentas de WhatsApp Business (Meta), APIs de modelos de lenguaje y servidores se configuran a nombre del cliente.</p>
+            </div>
+            <div class="callout-item">
+              <h4>Cero entrenamiento cruzado</h4>
+              <p>Las conversaciones y datos operativos de su empresa se procesan en entornos aislados y <strong>nunca</strong> se utilizan para entrenar modelos de IA generales ni compartidos con terceros.</p>
+            </div>
+            <div class="callout-item">
+              <h4>Sin métricas inventadas</h4>
+              <p>Todo reporte distingue explícitamente entre datos medidos en operación real y estimaciones de diagnóstico previas al despliegue.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <!-- Arquitectura de Referencia -->
+    <section id="arquitectura" class="section section-alt">
       <div class="container">
-        <h2 class="section-title">Scientific Inquiries</h2>
-        <p class="section-desc">
-          Direct all technical correspondence, reproducibility inquiries, and collaboration requests to the lead investigator.
-        </p>
-        <div class="card" style="max-width: 600px;">
-          <p style="margin-bottom: 0.5rem; color: var(--text-main); font-weight: 600;">Esteban Natanael González</p>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Lead Researcher & Systems Architect • Project AFT_Ouroboros</p>
-          <p class="mono" style="color: var(--accent);">esteban@aft-ouroboros.org</p>
+        <div class="section-header">
+          <div class="section-kicker">Arquitectura de Referencia</div>
+          <h2 class="section-title">Cómo funciona una implementación típica de WhatsApp + n8n</h2>
+          <p class="section-desc">
+            Separación estricta entre mensajería entrante, validación determinista de reglas comerciales, redacción asistida acotada y control humano en tiempo real.
+          </p>
+        </div>
+
+        <figure class="arch-frame" style="margin: 0;">
+          <div class="arch-svg-wrap" role="region" aria-label="Diagrama de arquitectura de referencia WhatsApp Cloud API y n8n">
+            <svg class="arch-svg" viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+              <title id="arch-svg-title">Arquitectura de referencia AFT-Ouroboros: WhatsApp Cloud API, Gateway n8n aislado, compuerta determinista, asistente IA vertical y panel humano</title>
+              <desc id="arch-svg-desc">El cliente escribe por WhatsApp sobre TLS 1.3 Híbrido Post-Cuántico y Meta Cloud API en ventana de 24 horas. El mensaje ingresa a un gateway n8n aislado que coordina en paralelo: lógica determinista de agenda, precios y pagos Mercado Pago HMAC-SHA256; un asistente IA vertical acotado con derivación a humano y cero entrenamiento cruzado; y un panel móvil de supervisión con pausa por chat y reportes Excel UTF-8-SIG.</desc>
+              <defs>
+                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-line-accent)"/>
+                </marker>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-line)"/>
+                </marker>
+              </defs>
+
+              <!-- Tier 1: WhatsApp Client -->
+              <rect x="290" y="16" width="380" height="62" rx="14" fill="var(--diag-node-accent-bg)" stroke="var(--diag-line-accent)" stroke-width="1.6"/>
+              <text x="480" y="42" text-anchor="middle" fill="var(--ink-primary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="14.5" font-weight="700">Cliente en WhatsApp</text>
+              <text x="480" y="63" text-anchor="middle" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">Consultas comerciales, reservas, comprobantes o atención</text>
+
+              <!-- Connector 1 -> 2 -->
+              <line x1="480" y1="78" x2="480" y2="140" stroke="var(--diag-line-accent)" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+              <rect x="190" y="95" width="580" height="27" rx="13.5" fill="var(--bg-subtle)" stroke="var(--border-accent)" stroke-width="1"/>
+              <text x="480" y="112.5" text-anchor="middle" fill="var(--accent-ink)" font-family="SF Mono, ui-monospace, JetBrains Mono, Liberation Mono, monospace" font-size="10.6" font-weight="600">HTTPS / TLS 1.3 Post-Cuántico (X25519MLKEM768) · Meta Cloud API · Ventana 24 h</text>
+
+              <!-- Tier 2: Isolated n8n Gateway -->
+              <rect x="135" y="144" width="690" height="72" rx="16" fill="var(--diag-node-bg)" stroke="var(--diag-line-accent)" stroke-width="1.8"/>
+              <text x="480" y="173" text-anchor="middle" fill="var(--ink-primary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Arial, sans-serif" font-size="15" font-weight="700">Gateway n8n Aislado + Filtro de Seguridad y Antispam</text>
+              <text x="480" y="196" text-anchor="middle" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Arial, sans-serif" font-size="11.8">Perímetro Zero Trust · Verificación criptográfica de webhooks (HMAC-SHA256 — Meta / Mercado Pago)</text>
+
+              <!-- Distribution bus 2 -> 3 -->
+              <line x1="480" y1="216" x2="480" y2="244" stroke="var(--diag-line)" stroke-width="1.6"/>
+              <line x1="160" y1="244" x2="800" y2="244" stroke="var(--diag-line)" stroke-width="1.6"/>
+              <line x1="160" y1="244" x2="160" y2="274" stroke="var(--diag-line)" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+              <line x1="480" y1="244" x2="480" y2="274" stroke="var(--diag-line)" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+              <line x1="800" y1="244" x2="800" y2="274" stroke="var(--diag-line)" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+
+              <!-- Tier 3 Left: Deterministic Logic -->
+              <rect x="14" y="278" width="292" height="176" rx="16" fill="var(--diag-node-bg)" stroke="var(--border-default)" stroke-width="1.4"/>
+              <rect x="30" y="294" width="164" height="22" rx="11" fill="var(--badge-info-bg)" stroke="var(--badge-info-border)" stroke-width="1"/>
+              <text x="112" y="309" text-anchor="middle" fill="var(--badge-info-ink)" font-family="SF Mono, ui-monospace, JetBrains Mono, monospace" font-size="10.2" font-weight="600">CONTROL DETERMINISTA</text>
+              <text x="30" y="339" fill="var(--ink-primary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="13.5" font-weight="700">Compuerta de Verificación</text>
+              <text x="30" y="365" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Agenda en Google Calendar / DB</text>
+              <text x="30" y="388" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Precios, recargos y stock oficial</text>
+              <text x="30" y="411" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Pagos Mercado Pago (HMAC-SHA256)</text>
+              <text x="30" y="434" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Bloqueo seguro ante discrepancias</text>
+
+              <!-- Tier 3 Center: Vertical AI Assistant -->
+              <rect x="334" y="278" width="292" height="176" rx="16" fill="var(--diag-node-bg)" stroke="var(--border-default)" stroke-width="1.4"/>
+              <rect x="350" y="294" width="154" height="22" rx="11" fill="var(--badge-verified-bg)" stroke="var(--badge-verified-border)" stroke-width="1"/>
+              <text x="427" y="309" text-anchor="middle" fill="var(--badge-verified-ink)" font-family="SF Mono, ui-monospace, JetBrains Mono, monospace" font-size="10.2" font-weight="600">IA VERTICAL ACOTADA</text>
+              <text x="350" y="339" fill="var(--ink-primary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="13.5" font-weight="700">Asistente del Negocio</text>
+              <text x="350" y="365" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Redacta solo con datos verificados</text>
+              <text x="350" y="388" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Sin dato oficial &rarr; deriva a humano</text>
+              <text x="350" y="411" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Cero entrenamiento cruzado</text>
+              <text x="350" y="434" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Cumple Política IA de Meta</text>
+
+              <!-- Tier 3 Right: Human Panel & Reports -->
+              <rect x="654" y="278" width="292" height="176" rx="16" fill="var(--diag-node-bg)" stroke="var(--border-default)" stroke-width="1.4"/>
+              <rect x="670" y="294" width="136" height="22" rx="11" fill="var(--badge-neutral-bg)" stroke="var(--badge-neutral-border)" stroke-width="1"/>
+              <text x="738" y="309" text-anchor="middle" fill="var(--badge-neutral-ink)" font-family="SF Mono, ui-monospace, JetBrains Mono, monospace" font-size="10.2" font-weight="600">CONTROL HUMANO</text>
+              <text x="670" y="339" fill="var(--ink-primary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="13.5" font-weight="700">Panel Móvil y Reportes</text>
+              <text x="670" y="365" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Pausa instantánea por chat</text>
+              <text x="670" y="388" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Registro auditado de señas/saldos</text>
+              <text x="670" y="411" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Cierre mensual Excel (UTF-8-SIG)</text>
+              <text x="670" y="434" fill="var(--ink-secondary)" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="12">&bull; Sincronización Sheets / Power BI</text>
+            </svg>
+          </div>
+          <div class="arch-mobile-hint" aria-hidden="true">Deslice horizontalmente para inspeccionar el diagrama completo &rarr;</div>
+          <figcaption class="arch-caption">
+            <em>Esta arquitectura modular ha sido validada en entornos piloto controlados sobre infraestructura Linux de bajo consumo y pruebas automatizadas de regresión antes de cada despliegue comercial. Cada implementación se adapta al volumen, canales y reglas específicas de cada empresa.</em>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Seguridad Post-Cuántica y Gobernanza -->
+    <section id="seguridad" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Seguridad Post-Cuántica y Gobernanza de Datos</div>
+          <h2 class="section-title">Seguridad en tránsito con criptografía post-cuántica y control determinista</h2>
+          <p class="section-desc">
+            Diseñamos la capa de transporte, integridad y aislamiento distinguiendo con precisión criptográfica qué primitivas requieren transición post-cuántica hoy y cuáles mantienen su margen de seguridad.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-static">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <span class="pill pill-verified pill-mono">Activo &middot; NIST FIPS 203</span>
+            </div>
+            <h3 class="card-title">TLS 1.3 híbrido post-cuántico en el borde</h3>
+            <p>
+              Todo el tráfico web y los accesos operativos servidos detrás de Cloudflare negocian intercambio de claves híbrido <strong><code>X25519MLKEM768</code> (NIST FIPS 203: X25519 clásico + ML-KEM-768)</strong> en clientes compatibles, mitigando el riesgo de captura actual de tráfico cifrado para descifrado cuántico futuro (<em>Harvest Now, Decrypt Later</em>).
+            </p>
+            <div class="pill-row">
+              <span class="pill pill-info pill-mono">X25519MLKEM768</span>
+              <span class="pill pill-neutral pill-mono">TLS 1.3</span>
+              <span class="pill pill-neutral">Anti-HNDL</span>
+            </div>
+          </article>
+
+          <article class="card card-static">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="pill pill-info pill-mono">SHA-512 / SHA3-512</span>
+            </div>
+            <h3 class="card-title">Integridad reforzada y webhooks verificados</h3>
+            <p>
+              Las funciones hash y códigos de autenticación simétricos no son vulnerables en tiempo polinómico al algoritmo de Shor. Utilizamos resúmenes <strong><code>SHA-512</code> y <code>SHA3-512</code></strong> en auditorías y manifiestos internos para ampliar el margen frente a búsqueda cuántica (Grover), manteniendo <strong><code>HMAC-SHA256</code></strong> en la verificación en tiempo real de webhooks donde lo exigen oficialmente <strong>Meta Cloud API</strong> y <strong>Mercado Pago</strong>.
+            </p>
+            <div class="pill-row">
+              <span class="pill pill-info pill-mono">SHA-512</span>
+              <span class="pill pill-info pill-mono">SHA3-512</span>
+              <span class="pill pill-neutral pill-mono">HMAC-SHA256 (Webhooks)</span>
+            </div>
+          </article>
+
+          <article class="card card-static">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <span class="pill pill-warning pill-mono">Hoja de Ruta &middot; FIPS 204 / 205</span>
+            </div>
+            <h3 class="card-title">Firmas digitales post-cuánticas</h3>
+            <p>
+              A medida que madura el ecosistema PKI y de empaquetado de software, incorporamos soporte progresivo para firmas basadas en retículos (<strong>NIST FIPS 204 &mdash; <code>ML-DSA</code></strong>) y respaldo basado en hash (<strong>NIST FIPS 205 &mdash; <code>SLH-DSA</code></strong>) para certificación de entregas y configuraciones críticas, alineados con el calendario de transición de NIST.
+            </p>
+            <div class="pill-row">
+              <span class="pill pill-warning pill-mono">ML-DSA (FIPS 204)</span>
+              <span class="pill pill-warning pill-mono">SLH-DSA (FIPS 205)</span>
+            </div>
+          </article>
+
+          <article class="card card-static">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span class="pill pill-verified">Zero Trust &middot; Ley 25.326</span>
+            </div>
+            <h3 class="card-title">Aislamiento de infraestructura y gobernanza</h3>
+            <p>
+              Los motores <code>n8n</code> y paneles de supervisión operan aislados detrás de túneles cifrados y <strong>Cloudflare Zero Trust Access</strong>, separando el sitio público de los flujos operativos y las credenciales de cada cliente, en cumplimiento de las políticas de <strong>Meta WhatsApp Business</strong> y la <strong>Ley N.º 25.326</strong> (derechos ARCO en hasta 5 días hábiles).
+            </p>
+            <div class="pill-row">
+              <a class="pill pill-info" href="privacy.html">Política de Privacidad</a>
+              <a class="pill pill-neutral" href="data-deletion.html">Eliminación de Datos</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section section-alt">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <div class="section-kicker">Contacto B2B</div>
+            <h2 class="section-title">Hablemos sobre su operación</h2>
+            <p class="section-desc">
+              Cuéntenos qué proceso desea ordenar o automatizar (atención por WhatsApp, reservas, cobros, reportes o integración de sistemas). Respondemos con un diagnóstico honesto sobre viabilidad técnica, costos reales de infraestructura y plazos.
+            </p>
+
+            <ul class="contact-meta-list">
+              <li class="contact-meta-item">
+                <span class="contact-meta-label">Titular / Responsable Técnico</span>
+                <span class="contact-meta-value">Esteban Natanael Gonzalez</span>
+              </li>
+              <li class="contact-meta-item">
+                <span class="contact-meta-label">Correo electrónico oficial</span>
+                <span class="contact-meta-value">
+                  <a href="mailto:esteban@aft-ouroboros.org">esteban@aft-ouroboros.org</a>
+                  <button type="button" class="copy-inline-btn" data-copy="esteban@aft-ouroboros.org">Copiar correo</button>
+                </span>
+              </li>
+              <li class="contact-meta-item">
+                <span class="contact-meta-label">Ubicación y cobertura</span>
+                <span class="contact-meta-value">Cerrillos, Salta, República Argentina</span>
+                <span style="font-size: 0.84rem; color: var(--ink-tertiary);">Atención presencial en Salta y remota para todo el país.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <form id="contact-form" novalidate aria-label="Formulario de consulta operativa B2B">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cf-name">Nombre y apellido</label>
+                  <input class="form-input" id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Ej. María Gómez" aria-describedby="err-name">
+                  <span id="err-name" class="field-error" role="alert" hidden></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cf-company">Empresa / Rubro</label>
+                  <input class="form-input" id="cf-company" name="company" type="text" autocomplete="organization" required placeholder="Ej. Clínica, logística, comercio" aria-describedby="err-company">
+                  <span id="err-company" class="field-error" role="alert" hidden></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cf-email">Correo electrónico</label>
+                  <input class="form-input" id="cf-email" name="email" type="email" autocomplete="email" required placeholder="nombre@empresa.com" aria-describedby="err-email">
+                  <span id="err-email" class="field-error" role="alert" hidden></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cf-phone">WhatsApp / Tel. <span class="form-optional">(opcional)</span></label>
+                  <input class="form-input" id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+54 9 387 ...">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-message">Breve descripción de la consulta</label>
+                <textarea class="form-textarea" id="cf-message" name="message" required placeholder="Cuéntenos qué herramientas utiliza hoy (WhatsApp, Calendar, Excel/Sheets, Mercado Pago, ERP) y qué proceso busca ordenar o automatizar." aria-describedby="err-message"></textarea>
+                <span id="err-message" class="field-error" role="alert" hidden></span>
+              </div>
+
+              <div id="cf-consent-wrap" class="checkbox-wrap">
+                <input class="checkbox-input" id="cf-consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+                <label class="checkbox-label" for="cf-consent">
+                  Acepto la <a href="privacy.html">Política de Privacidad</a> y autorizo a <strong>Esteban Natanael Gonzalez (AFT-Ouroboros)</strong> a contactarme por correo electrónico o WhatsApp únicamente para responder esta consulta.
+                </label>
+              </div>
+              <span id="err-consent" class="field-error" role="alert" style="margin-top: -0.75rem; margin-bottom: 1rem;" hidden></span>
+
+              <button class="btn btn-primary btn-block" type="submit">Preparar consulta por correo</button>
+
+              <div id="cf-feedback" class="form-feedback" aria-live="polite" hidden></div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-content">
-      <div>
-        &copy; 2026 Project AFT_Ouroboros. Non-commercial scientific research.
+  <!-- Footer Legal Meta-Verificable -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">AFT-Ouroboros &mdash; Ingeniería de Automatización y Datos B2B</div>
+          <p class="footer-identity">
+            <strong>Titular legal:</strong> Esteban Natanael Gonzalez (Monotributo &mdash; Persona Humana, República Argentina)<br>
+            <strong>Ubicación:</strong> Cerrillos, Salta, Argentina &middot; <strong>Contacto:</strong> <a href="mailto:esteban@aft-ouroboros.org">esteban@aft-ouroboros.org</a>
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Legal y Cumplimiento</div>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Política de Privacidad</a></li>
+            <li><a href="terms.html">Términos y Condiciones</a></li>
+            <li><a href="data-deletion.html">Eliminación de Datos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">I+D Abierto (No Comercial)</div>
+          <ul class="footer-links">
+            <li><a href="https://research.aft-ouroboros.org" rel="noopener">research.aft-ouroboros.org</a></li>
+            <li><span style="font-size: 0.84rem; color: var(--ink-tertiary);">Portal científico formal separado de la operación comercial B2B.</span></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/esteban-natanael-gonzalez-2006" target="_blank" rel="noopener">GitHub</a>
-        <a href="#about">Overview</a>
-        <a href="#telemetry">Telemetry</a>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Esteban Natanael Gonzalez. Todos los derechos reservados.</span>
+        <span>Cerrillos, Salta, República Argentina</span>
       </div>
     </div>
   </footer>
 
+  <script src="assets/theme.js" defer></script>
 </body>
 </html>
