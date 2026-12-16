@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conectar WhatsApp Business — AFT-Ouroboros</title>
-  <meta name="description" content="Portal oficial de registro integrado (Embedded Signup v4 + Coexistence) de AFT-Ouroboros para conectar tu cuenta de WhatsApp Business Cloud API en minutos.">
+  <meta name="description" content="Portal oficial de registro integrado (Embedded Signup v4 + Coexistence) de AFT-Ouroboros para conectar tu cuenta de WhatsApp Business y asignar tu plantilla vertical automáticamente.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://aft-ouroboros.org/conectar">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%279%27%20fill%3D%27%230066cc%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%272.8%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Conectar WhatsApp Business — AFT-Ouroboros">
-  <meta property="og:description" content="Conectá tu cuenta de WhatsApp Business con AFT-Ouroboros vía Meta Embedded Signup v4 (Coexistence) manteniendo el control total de tu número y tu facturación.">
+  <meta property="og:description" content="Conectá tu cuenta de WhatsApp Business con AFT-Ouroboros vía Meta Embedded Signup v4 (Coexistence) eligiendo el rubro de tu empresa.">
   <meta property="og:url" content="https://aft-ouroboros.org/conectar">
   <script>
     (function () {
@@ -33,11 +33,59 @@
       background: var(--surface-elevated, var(--surface, rgba(255, 255, 255, 0.72)));
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
     }
+    .step-heading {
+      margin: 0 0 0.85rem;
+      font-size: 1.15rem;
+    }
+    .step-heading + .step-heading,
+    .form-grid + .step-heading {
+      margin-top: 1.6rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .field-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .field-input,
+    .field-select {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.4));
+      background: var(--surface, transparent);
+      color: inherit;
+      font: inherit;
+      font-size: 0.95rem;
+    }
+    .field-input:focus,
+    .field-select:focus {
+      outline: 2px solid rgba(0, 102, 204, 0.35);
+      border-color: #0066cc;
+    }
+    .vertical-hint {
+      margin: -0.5rem 0 1.4rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 102, 204, 0.22);
+      background: rgba(0, 102, 204, 0.06);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
     .mode-options {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
-      margin: 1.25rem 0 1.5rem;
+      margin: 0.75rem 0 1.5rem;
     }
     .mode-option {
       display: flex;
@@ -64,7 +112,7 @@
     }
     .mode-desc {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       opacity: 0.82;
       line-height: 1.45;
     }
@@ -143,7 +191,7 @@
     }
     .session-kv {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 0.75rem;
       margin-top: 0.9rem;
     }
@@ -263,11 +311,38 @@
         </div>
         <h1>Conectar tu WhatsApp Business con AFT-Ouroboros</h1>
         <p class="hero-lead" style="margin-top: 0.9rem; margin-bottom: 0;">
-          Autorizá de forma segura tu cuenta oficial de <strong>WhatsApp Business</strong> mediante el flujo oficial <strong>Meta Embedded Signup v4 (Coexistence)</strong>. Tu empresa conserva en todo momento la titularidad del número, la cuenta y la facturación de Meta.
+          Autorizá de forma segura tu cuenta oficial de <strong>WhatsApp Business</strong> mediante <strong>Meta Embedded Signup v4 (Coexistence)</strong>. Elegí el tipo de empresa para pre-asignar tu plantilla operativa en <strong>modo supervisado</strong>; tu empresa conserva siempre la titularidad del número y la facturación de Meta.
         </p>
 
         <div class="connect-card">
-          <h2 style="margin-top: 0; font-size: 1.25rem;">1. Elegí cómo querés conectar tu número</h2>
+          <h2 class="step-heading">1. Datos y tipo de empresa</h2>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="business-name">Nombre de tu empresa o negocio</label>
+              <input id="business-name" class="field-input" type="text" maxlength="120" placeholder="Ej. Salón TATETÍ, Clínica Dental Salta..." autocomplete="organization">
+            </div>
+            <div class="field-group">
+              <label for="business-type">Tipo de empresa (plantilla inicial)</label>
+              <select id="business-type" class="field-select">
+                <option value="salones_eventos">Salones de Eventos y Peloteros</option>
+                <option value="clinicas_salud">Clínicas, Odontología y Consultorios</option>
+                <option value="distribuidoras_mayoristas">Distribuidoras y Mayoristas B2B</option>
+                <option value="comercios_tiendas">Comercios, Kioskos y Tiendas</option>
+                <option value="otros_general">Otros / Otro rubro (Plantilla general adaptable)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="custom-rubro-wrap" class="field-group" style="margin-bottom: 1.25rem;" hidden>
+            <label for="custom-rubro-note">Contanos brevemente tu rubro (para adaptar tu plantilla)</label>
+            <input id="custom-rubro-note" class="field-input" type="text" maxlength="200" placeholder="Ej. Inmobiliaria, taller mecánico, estudio contable, hotel...">
+          </div>
+
+          <div id="vertical-hint" class="vertical-hint">
+            <strong>Plantilla Salones de Eventos:</strong> disponibilidad por fecha/turno, cotización oficial, envío de galería, validación de señas con matices (efectivo/transferencia/tarjeta +10%/Mercado Pago) y pausa humana instantánea.
+          </div>
+
+          <h2 class="step-heading">2. Elegí cómo querés conectar tu número</h2>
           <div class="mode-options" role="radiogroup" aria-label="Modo de conexión WhatsApp Business">
             <label class="mode-option">
               <input type="radio" name="wa-mode" value="coexistence" checked>
@@ -309,6 +384,10 @@
                 <dd id="kv-event">—</dd>
               </div>
               <div class="session-item">
+                <dt>Plantilla asignada</dt>
+                <dd id="kv-vertical">—</dd>
+              </div>
+              <div class="session-item">
                 <dt>WABA ID</dt>
                 <dd id="kv-waba">—</dd>
               </div>
@@ -317,8 +396,8 @@
                 <dd id="kv-phone">—</dd>
               </div>
               <div class="session-item">
-                <dt>Código de autorización</dt>
-                <dd id="kv-code">—</dd>
+                <dt>Alta automática n8n</dt>
+                <dd id="kv-backend">—</dd>
               </div>
             </dl>
           </div>
@@ -330,8 +409,8 @@
             <p>Tu Portafolio Comercial, tu cuenta de WhatsApp Business (WABA) y tu método de pago de Meta Ads permanecen bajo tu control directo.</p>
           </div>
           <div class="guarantee-box">
-            <h3>Control humano en tiempo real</h3>
-            <p>Nuestros asistentes verticales operan sobre tus reglas oficiales y permiten pausar o derivar cualquier conversación a un humano al instante.</p>
+            <h3>Inicio siempre supervisado</h3>
+            <p>Toda conexión nueva arranca en modo supervisado con pausa humana por chat y credenciales cifradas AES-256 en infraestructura aislada.</p>
           </div>
           <div class="guarantee-box">
             <h3>Privacidad y revocación</h3>
@@ -384,6 +463,21 @@
       var META_APP_ID = '1150769230648074';
       var META_CONFIG_ID = '1663424065532649';
       var META_GRAPH_VERSION = 'v27.0';
+      var N8N_ONBOARDING_WEBHOOK = 'https://n8n.aft-ouroboros.org/webhook/meta-embedded-signup-onboarding';
+
+      var VERTICAL_HINTS = {
+        salones_eventos: '<strong>Plantilla Salones de Eventos:</strong> disponibilidad por fecha/turno, cotización oficial, envío de galería, validación de señas con matices (efectivo/transferencia/tarjeta +10%/Mercado Pago) y pausa humana instantánea.',
+        clinicas_salud: '<strong>Plantilla Clínicas y Consultorios:</strong> gestión de turnos sin solapamientos, compuerta determinista de obras sociales/aranceles (ej. IPS, OSDE, particular) y derivación prioritaria de urgencias a recepción.',
+        distribuidoras_mayoristas: '<strong>Plantilla Distribuidoras B2B:</strong> recepción de pedidos estructurados por SKU/bulto/IVA con recálculo en servidor, consulta de catálogo y alertas L2 para cadena de frío (4°C) o stock.',
+        comercios_tiendas: '<strong>Plantilla Comercios y Tiendas:</strong> respuestas rápidas de productos, promos, stock, retiro/envío y validación prudente de comprobantes de transferencia o Mercado Pago.',
+        otros_general: '<strong>Plantilla General Adaptable:</strong> captura estructurada de consultas, respuestas verificadas solo sobre tus preguntas frecuentes oficiales y derivación a tu equipo mientras diseñamos módulos a medida.'
+      };
+
+      var nameInput = document.getElementById('business-name');
+      var typeSelect = document.getElementById('business-type');
+      var customWrap = document.getElementById('custom-rubro-wrap');
+      var customInput = document.getElementById('custom-rubro-note');
+      var verticalHint = document.getElementById('vertical-hint');
 
       var btn = document.getElementById('btn-launch-signup');
       var btnLabel = document.getElementById('btn-label');
@@ -392,16 +486,27 @@
       var statusText = document.getElementById('status-text');
       var details = document.getElementById('session-details');
       var kvEvent = document.getElementById('kv-event');
+      var kvVertical = document.getElementById('kv-vertical');
       var kvWaba = document.getElementById('kv-waba');
       var kvPhone = document.getElementById('kv-phone');
-      var kvCode = document.getElementById('kv-code');
+      var kvBackend = document.getElementById('kv-backend');
 
       var sessionState = {
         event: null,
         waba_id: null,
         phone_number_id: null,
-        auth_code: null
+        auth_code: null,
+        backend_status: 'Pendiente',
+        backend_dispatched: false
       };
+
+      function updateVerticalHint() {
+        var val = typeSelect.value || 'otros_general';
+        verticalHint.innerHTML = VERTICAL_HINTS[val] || VERTICAL_HINTS.otros_general;
+        customWrap.hidden = val !== 'otros_general';
+      }
+      typeSelect.addEventListener('change', updateVerticalHint);
+      updateVerticalHint();
 
       function setStatus(kind, label, msg) {
         badge.className = 'status-badge' + (kind ? ' ' + kind : '');
@@ -412,14 +517,56 @@
       function renderSession() {
         details.hidden = false;
         kvEvent.textContent = sessionState.event || 'En proceso';
+        kvVertical.textContent = typeSelect.value;
         kvWaba.textContent = sessionState.waba_id || 'Pendiente';
         kvPhone.textContent = sessionState.phone_number_id || 'Pendiente';
-        kvCode.textContent = sessionState.auth_code
-          ? (sessionState.auth_code.slice(0, 12) + '… (recibido)')
-          : 'Pendiente';
+        kvBackend.textContent = sessionState.backend_status;
         if (sessionState.waba_id || sessionState.auth_code) {
           btnCopy.hidden = false;
         }
+      }
+
+      function dispatchToN8nIfReady() {
+        if (sessionState.backend_dispatched) return;
+        if (!sessionState.auth_code || !sessionState.waba_id || !sessionState.phone_number_id) return;
+        sessionState.backend_dispatched = true;
+        sessionState.backend_status = 'Registrando en servidor…';
+        renderSession();
+
+        var selectedMode = document.querySelector('input[name="wa-mode"]:checked');
+        var connectionMode = (!selectedMode || selectedMode.value === 'coexistence') ? 'coexistence' : 'cloud_only';
+
+        var payload = {
+          code: sessionState.auth_code,
+          waba_id: sessionState.waba_id,
+          phone_number_id: sessionState.phone_number_id,
+          event: sessionState.event || 'FINISH',
+          business_name: (nameInput.value || '').trim() || 'PyME AFT-Ouroboros',
+          business_type: typeSelect.value || 'otros_general',
+          custom_rubro_note: (customInput.value || '').trim(),
+          connection_mode: connectionMode,
+          dedicated_workflow: false
+        };
+
+        fetch(N8N_ONBOARDING_WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            sessionState.backend_status = 'Conectado (modo supervisado) ✓';
+            setStatus('ok', 'Conectado a AFT-Ouroboros', (data && data.message) || 'Tu cuenta y credencial quedaron registradas en modo supervisado.');
+            renderSession();
+          })
+          .catch(function () {
+            sessionState.backend_status = 'Autorizado en Meta (pendiente activar webhook n8n)';
+            setStatus('ok', 'Autorizado en Meta', 'Meta confirmó la vinculación. Copiá el resumen y envialo a AFT-Ouroboros si el alta automática aún está en pruebas.');
+            renderSession();
+          });
       }
 
       window.addEventListener('message', function (event) {
@@ -434,6 +581,7 @@
               sessionState.waba_id = data.data && data.data.waba_id ? data.data.waba_id : sessionState.waba_id;
               sessionState.phone_number_id = data.data && data.data.phone_number_id ? data.data.phone_number_id : sessionState.phone_number_id;
               setStatus('ok', 'Cuenta vinculada', 'Meta confirmó la vinculación de tu cuenta de WhatsApp Business.');
+              dispatchToN8nIfReady();
             } else if (data.event === 'CANCEL') {
               var step = data.data && data.data.current_step ? ' (paso: ' + data.data.current_step + ')' : '';
               setStatus('warn', 'Cancelado', 'El flujo fue cancelado antes de finalizar' + step + '.');
@@ -455,7 +603,7 @@
         });
         btn.disabled = false;
         btnLabel.textContent = 'Conectar mi WhatsApp Business';
-        setStatus('', 'Listo', 'SDK oficial de Meta v27.0 cargado (Embedded Signup v4 + Coexistence). Hacé clic en el botón para iniciar.');
+        setStatus('', 'Listo', 'SDK oficial de Meta v27.0 cargado (Embedded Signup v4 + Coexistence). Completá tu rubro y hacé clic para iniciar.');
       };
 
       btn.addEventListener('click', function () {
@@ -463,6 +611,7 @@
           setStatus('warn', 'SDK no disponible', 'Verificá que no haya un bloqueador de scripts impidiendo cargar connect.facebook.net.');
           return;
         }
+        sessionState.backend_dispatched = false;
         var selected = document.querySelector('input[name="wa-mode"]:checked');
         var isCoexistence = !selected || selected.value === 'coexistence';
         var extras = {
@@ -477,8 +626,9 @@
         FB.login(function (response) {
           if (response && response.authResponse && response.authResponse.code) {
             sessionState.auth_code = response.authResponse.code;
-            setStatus('ok', 'Autorización recibida', 'Autorización OAuth completada. Ya podés compartir el resumen de conexión con el equipo de AFT-Ouroboros.');
+            setStatus('ok', 'Autorización recibida', 'Autorización OAuth completada. Finalizando vinculación con AFT-Ouroboros…');
             renderSession();
+            dispatchToN8nIfReady();
           } else {
             setStatus('warn', 'Sin autorización', 'No se completó el inicio de sesión o se cerró la ventana emergente.');
           }
@@ -492,10 +642,14 @@
 
       btnCopy.addEventListener('click', function () {
         var payload = JSON.stringify({
+          business_name: (nameInput.value || '').trim() || 'PyME AFT-Ouroboros',
+          business_type: typeSelect.value,
+          custom_rubro_note: (customInput.value || '').trim(),
           event: sessionState.event,
           waba_id: sessionState.waba_id,
           phone_number_id: sessionState.phone_number_id,
-          code_received: Boolean(sessionState.auth_code)
+          code_received: Boolean(sessionState.auth_code),
+          backend_status: sessionState.backend_status
         }, null, 2);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(payload).then(function () {
