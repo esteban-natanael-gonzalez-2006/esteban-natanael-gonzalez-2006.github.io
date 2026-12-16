@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conectar WhatsApp Business — AFT-Ouroboros</title>
-  <meta name="description" content="Portal oficial de registro integrado (Embedded Signup) de AFT-Ouroboros para conectar tu cuenta de WhatsApp Business Cloud API o Coexistence en minutos.">
+  <meta name="description" content="Portal oficial de registro integrado (Embedded Signup v4 + Coexistence) de AFT-Ouroboros para conectar tu cuenta de WhatsApp Business Cloud API en minutos.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://aft-ouroboros.org/conectar">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%279%27%20fill%3D%27%230066cc%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%279%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%272.4%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%272.8%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Conectar WhatsApp Business — AFT-Ouroboros">
-  <meta property="og:description" content="Conectá tu cuenta de WhatsApp Business con AFT-Ouroboros vía Meta Embedded Signup manteniendo el control total de tu número y tu facturación.">
+  <meta property="og:description" content="Conectá tu cuenta de WhatsApp Business con AFT-Ouroboros vía Meta Embedded Signup v4 (Coexistence) manteniendo el control total de tu número y tu facturación.">
   <meta property="og:url" content="https://aft-ouroboros.org/conectar">
   <script>
     (function () {
@@ -96,6 +96,23 @@
     .btn-meta-connect:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+    .btn-hosted-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.82rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border, rgba(0, 102, 204, 0.35));
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-hosted-link:hover {
+      border-color: #0066cc;
+      background: rgba(0, 102, 204, 0.06);
     }
     .status-panel {
       margin-top: 1.5rem;
@@ -246,7 +263,7 @@
         </div>
         <h1>Conectar tu WhatsApp Business con AFT-Ouroboros</h1>
         <p class="hero-lead" style="margin-top: 0.9rem; margin-bottom: 0;">
-          Autorizá de forma segura tu cuenta oficial de <strong>WhatsApp Business</strong> mediante el flujo oficial de <strong>Meta Embedded Signup</strong>. Tu empresa conserva en todo momento la titularidad del número, la cuenta y la facturación de Meta.
+          Autorizá de forma segura tu cuenta oficial de <strong>WhatsApp Business</strong> mediante el flujo oficial <strong>Meta Embedded Signup v4 (Coexistence)</strong>. Tu empresa conserva en todo momento la titularidad del número, la cuenta y la facturación de Meta.
         </p>
 
         <div class="connect-card">
@@ -255,8 +272,8 @@
             <label class="mode-option">
               <input type="radio" name="wa-mode" value="coexistence" checked>
               <span>
-                <span class="mode-title">Mantener mi WhatsApp Business en el celular (Coexistence)</span>
-                <span class="mode-desc">Recomendado para PyMEs activas: seguís usando la app WhatsApp Business en tu teléfono mientras el asistente vertical opera en paralelo y podés intervenir en cualquier chat.</span>
+                <span class="mode-title">Mantener mi WhatsApp Business en el celular (Coexistence QR)</span>
+                <span class="mode-desc">Recomendado para PyMEs activas: escaneás el QR oficial desde tu app WhatsApp Business y seguís usándola en tu teléfono mientras el asistente vertical opera en paralelo.</span>
               </span>
             </label>
             <label class="mode-option">
@@ -275,6 +292,9 @@
               </svg>
               <span id="btn-label">Cargando SDK oficial de Meta…</span>
             </button>
+            <a class="btn-hosted-link" href="https://business.facebook.com/messaging/whatsapp/onboard/?app_id=1150769230648074&config_id=1663424065532649&extras=%7B%22featureType%22%3A%22whatsapp_business_app_onboarding%22%2C%22sessionInfoVersion%22%3A%223%22%2C%22version%22%3A%22v4%22%7D" target="_blank" rel="noopener noreferrer">
+              Enlace directo alojado por Meta ↗
+            </a>
             <button id="btn-copy-summary" class="btn btn-sm" type="button" hidden>Copiar resumen de conexión</button>
           </div>
 
@@ -363,7 +383,7 @@
     (function () {
       var META_APP_ID = '1150769230648074';
       var META_CONFIG_ID = '1663424065532649';
-      var META_GRAPH_VERSION = 'v22.0';
+      var META_GRAPH_VERSION = 'v27.0';
 
       var btn = document.getElementById('btn-launch-signup');
       var btnLabel = document.getElementById('btn-label');
@@ -435,7 +455,7 @@
         });
         btn.disabled = false;
         btnLabel.textContent = 'Conectar mi WhatsApp Business';
-        setStatus('', 'Listo', 'SDK oficial de Meta cargado. Hacé clic en el botón para iniciar la conexión.');
+        setStatus('', 'Listo', 'SDK oficial de Meta v27.0 cargado (Embedded Signup v4 + Coexistence). Hacé clic en el botón para iniciar.');
       };
 
       btn.addEventListener('click', function () {
@@ -446,7 +466,7 @@
         var selected = document.querySelector('input[name="wa-mode"]:checked');
         var isCoexistence = !selected || selected.value === 'coexistence';
         var extras = {
-          setup: {},
+          version: 'v4',
           sessionInfoVersion: '3'
         };
         if (isCoexistence) {
