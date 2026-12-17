@@ -12,70 +12,13 @@
 
   var STORAGE_KEY = 'aft-theme';
   var root = document.documentElement;
-  var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-
-  function getStoredTheme() {
-    try {
-      var value = localStorage.getItem(STORAGE_KEY);
-      return value === 'light' || value === 'dark' ? value : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function setStoredTheme(theme) {
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch (e) {
-      /* Storage disabled (private mode / sandbox) — degrade gracefully */
-    }
-  }
-
-  function getResolvedTheme() {
-    var stored = getStoredTheme();
-    if (stored) return stored;
-    return mql && mql.matches ? 'dark' : 'light';
-  }
-
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    root.style.colorScheme = theme;
-
-    var toggleBtn = document.getElementById('theme-toggle');
-    if (toggleBtn) {
-      var isDark = theme === 'dark';
-      toggleBtn.setAttribute('aria-pressed', String(isDark));
-      var label = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
-      toggleBtn.setAttribute('aria-label', label);
-      toggleBtn.setAttribute('title', label);
-    }
-  }
 
   function initTheme() {
-    applyTheme(getResolvedTheme());
-
-    var toggleBtn = document.getElementById('theme-toggle');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', function () {
-        var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        var next = current === 'dark' ? 'light' : 'dark';
-        setStoredTheme(next);
-        applyTheme(next);
-      });
-    }
-
-    if (mql) {
-      var onSystemChange = function (event) {
-        if (!getStoredTheme()) {
-          applyTheme(event.matches ? 'dark' : 'light');
-        }
-      };
-      if (typeof mql.addEventListener === 'function') {
-        mql.addEventListener('change', onSystemChange);
-      } else if (typeof mql.addListener === 'function') {
-        mql.addListener(onSystemChange);
-      }
-    }
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+    root.setAttribute('data-theme', 'light');
+    root.style.colorScheme = 'light';
   }
 
   function initMobileNav() {
